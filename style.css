@@ -1,0 +1,391 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: #020617; color: #fff;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden; height: 100vh; width: 100vw;
+    display: flex; justify-content: center; align-items: center;
+    user-select: none; -webkit-user-select: none;
+}
+
+.pantalla {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    display: flex; justify-content: center; align-items: center;
+    transition: opacity 2s ease-in-out; opacity: 0; pointer-events: none; z-index: 1;
+}
+.pantalla.activa { opacity: 1; pointer-events: all; z-index: 10; }
+
+/* --- CARTITA --- */
+#btn-iniciar { background: #fdfbf7; color: #5c4033; border: none; padding: 30px 40px; border-radius: 10px; cursor: pointer; outline: none; box-shadow: 0 10px 20px rgba(0,0,0,0.3), inset 0 0 0 2px #d3a275; display: flex; flex-direction: column; align-items: center; gap: 15px; transition: all 0.3s ease; }
+#btn-iniciar:active { transform: scale(0.95); }
+.icono-carta { font-size: 3rem; }
+.texto-carta { font-family: 'Georgia', serif; font-size: 1.3rem; font-style: italic; line-height: 1.4; }
+
+/* --- PEONÍA --- */
+#pantalla-peonia { transition: transform 2s ease-in, opacity 1.5s ease; }
+#pantalla-peonia.zoom-out { transform: scale(1.5); opacity: 0; pointer-events: none; }
+#centro-peonia { position: relative; width: 0; height: 0; z-index: 10; }
+#tallo-peonia { position: absolute; top: 50%; width: 8px; height: 0; background: linear-gradient(to right, #4caf50, #2e7d32); border-radius: 0 0 10px 10px; transition: height 2s ease-out; z-index: 1; }
+#tallo-peonia.crecer { height: 220px; }
+.hoja-p { position: absolute; width: 35px; height: 20px; background: #4caf50; transition: transform 1.5s ease-out 1s; transform: scale(0); }
+.hoja-izq { left: -30px; top: 50px; border-radius: 0 50% 0 50%; transform-origin: right bottom; }
+.hoja-der { right: -30px; top: 90px; border-radius: 50% 0 50% 0; transform-origin: left bottom; }
+#tallo-peonia.crecer .hoja-izq { transform: scale(1) rotate(-15deg); }
+#tallo-peonia.crecer .hoja-der { transform: scale(1) rotate(15deg); }
+.petalo-peonia { position: absolute; bottom: 0; left: -30px; width: 60px; height: 80px; border-radius: 50% 50% 20% 20%; background: linear-gradient(to top, #fbc02d, #fff59d); box-shadow: 0 0 10px rgba(0,0,0,0.1); transform-origin: bottom center; opacity: 0; transition: all 1.5s ease-out; }
+#mensaje-peonia { position: absolute; bottom: 15%; font-family: 'Georgia', serif; font-style: italic; color: #ffd700; font-size: 1.2rem; opacity: 0; text-shadow: 0 0 10px rgba(255, 215, 0, 0.4); pointer-events: none; transition: opacity 2s ease-in; }
+#mensaje-peonia.mostrar { opacity: 1; animation: latido 2s infinite ease-in-out; }
+@keyframes latido { 0%, 100% { transform: scale(1); opacity: 0.6; } 50% { transform: scale(1.05); opacity: 1; } }
+
+/* --- CONSTELACIÓN --- */
+#pantalla-constelacion { background: radial-gradient(circle at center, #0f172a 0%, #020617 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; }
+#lienzo-estrellas { position: absolute; top: 0; left: 0; z-index: 1; }
+.mensaje-flotante { position: absolute; z-index: 2; text-align: center; font-family: 'Georgia', serif; color: #fff9e6; text-shadow: 0 0 15px rgba(255, 215, 0, 0.4); line-height: 1.8; letter-spacing: 1.5px; opacity: 0; transition: opacity 3s ease-in, transform 3s ease-out; pointer-events: none; }
+#mensaje-principal { top: 15%; font-size: 1.4rem; transform: translateY(10px); }
+#mensaje-principal.mostrar { opacity: 1; transform: translateY(0); }
+#mensaje-principal span { color: #fbc02d; font-style: italic; font-weight: bold; }
+#indicacion-constelacion { position: absolute; bottom: 20%; z-index: 2; color: #94a3b8; font-family: 'Segoe UI', sans-serif; font-size: 1rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0; pointer-events: none; transition: opacity 2s ease-in; }
+#indicacion-constelacion.mostrar { opacity: 0.7; animation: pulsarText 2.5s infinite ease-in-out; }
+@keyframes pulsarText { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.9; } }
+#mensaje-invitacion { bottom: 8%; font-size: 1.2rem; color: #e2e8f0; transform: translateY(10px); width: 90%; }
+#mensaje-invitacion.mostrar { opacity: 1; transform: translateY(0); }
+
+/* --- FLORES NEÓN BRILLANTES EN EL ESPACIO --- */
+#pantalla-planta { background: radial-gradient(circle at center, #020617 0%, #000000 100%); flex-direction: column; justify-content: flex-end; }
+.estrellas-estaticas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)), radial-gradient(1px 1px at 40px 70px, #fff, rgba(0,0,0,0)), radial-gradient(1px 1px at 90px 40px, #fff, rgba(0,0,0,0)), radial-gradient(2px 2px at 160px 120px, #ddd, rgba(0,0,0,0)); background-repeat: repeat; background-size: 200px 200px; opacity: 0.3; z-index: 0; }
+#lienzo-magico { position: absolute; top: 0; left: 0; z-index: 1; pointer-events: none; }
+
+#titulo-final { position: absolute; top: 15%; font-family: 'Segoe UI', sans-serif; font-size: 1.8rem; color: #fff; letter-spacing: 4px; z-index: 20; text-shadow: 0 0 10px #fff, 0 0 20px #ffea00, 0 0 40px #ffea00; opacity: 0; transition: opacity 3s ease-in; }
+/* --- CONSTELACIÓN ROMÁNTICA DE LA ESCENA FINAL --- */
+
+#constelacion-final {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    width: 320px;
+    height: 210px;
+    transform: translateX(-50%) translateY(20px);
+    opacity: 0;
+    z-index: 12;
+    pointer-events: none;
+    transition: opacity 3s ease, transform 3s ease;
+}
+
+#constelacion-final.mostrar {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Líneas entre las estrellas */
+.lineas-constelacion-final {
+    position: absolute;
+    top: 0;
+    left: 10px;
+    width: 300px;
+    height: 150px;
+    overflow: visible;
+}
+
+.lineas-constelacion-final line {
+    stroke: rgba(255, 215, 0, 0.35);
+    stroke-width: 1;
+    filter: drop-shadow(0 0 3px rgba(255, 215, 0, 0.5));
+    stroke-dasharray: 150;
+    stroke-dashoffset: 150;
+    animation: dibujarConstelacionFinal 2s ease forwards;
+}
+
+@keyframes dibujarConstelacionFinal {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Estrellas */
+.estrella-final {
+    position: absolute;
+    color: #fff8c4;
+    font-size: 18px;
+    text-shadow:
+        0 0 5px #fff,
+        0 0 12px #ffd700,
+        0 0 25px #ffea00;
+    opacity: 0;
+    animation:
+        aparecerEstrellaFinal 1s ease forwards,
+        brillarEstrellaFinal 2.5s infinite ease-in-out;
+}
+
+/* Posiciones */
+.estrella-1 {
+    left: 45px;
+    top: 62px;
+    animation-delay: 0.3s, 1.3s;
+}
+
+.estrella-2 {
+    left: 95px;
+    top: 32px;
+    animation-delay: 0.5s, 1.5s;
+}
+
+.estrella-3 {
+    left: 140px;
+    top: 62px;
+    animation-delay: 0.7s, 1.7s;
+}
+
+.estrella-4 {
+    left: 185px;
+    top: 32px;
+    animation-delay: 0.9s, 1.9s;
+}
+
+.estrella-5 {
+    left: 235px;
+    top: 62px;
+    animation-delay: 1.1s, 2.1s;
+}
+
+.estrella-6 {
+    left: 140px;
+    top: 102px;
+    font-size: 14px;
+    animation-delay: 1.3s, 2.3s;
+}
+
+@keyframes aparecerEstrellaFinal {
+    from {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes brillarEstrellaFinal {
+    0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+/* Frase */
+.frase-final {
+    position: absolute;
+    top: 145px;
+    width: 100%;
+    text-align: center;
+
+    font-family: 'Georgia', serif;
+    font-size: 1rem;
+    font-style: italic;
+    line-height: 1.8;
+    letter-spacing: 1px;
+
+    color: #fff9e6;
+
+    text-shadow:
+        0 0 8px rgba(255, 255, 255, 0.35),
+        0 0 18px rgba(255, 215, 0, 0.3);
+
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 3s ease 1s, transform 3s ease 1s;
+}
+
+#constelacion-final.mostrar .frase-final {
+    opacity: 0.9;
+    transform: translateY(0);
+}
+
+/* En móviles */
+@media (max-width: 600px) {
+
+    #constelacion-final {
+        width: 290px;
+        top: 29%;
+    }
+
+    .lineas-constelacion-final {
+        left: -5px;
+        transform: scale(0.93);
+    }
+
+    .frase-final {
+        font-size: 0.92rem;
+    }
+}
+#titulo-final.mostrar { opacity: 1; }
+
+.jardin-brillante { position: relative; width: 100%; height: 350px; bottom: 0; display: flex; justify-content: center; align-items: flex-end; z-index: 5; }
+.flor-glow { position: absolute; bottom: -100px; transform-origin: bottom center; opacity: 0; transition: opacity 2s ease, bottom 2s ease-out; }
+.flor-glow.mostrar { opacity: 1; bottom: 0; animation: mecer-glow 4s infinite ease-in-out alternate; }
+.central { left: 50%; transform: translateX(-50%); z-index: 3; }
+.izquierda { left: 25%; transform: translateX(-50%) scale(0.75) rotate(-15deg); z-index: 2; animation-delay: -1s; }
+.derecha { left: 75%; transform: translateX(-50%) scale(0.75) rotate(15deg); z-index: 1; animation-delay: -2s; }
+
+/* --- TALLOS MÁS ORGÁNICOS --- */
+
+.tallo-glow {
+    position: relative;
+
+    width: 8px;
+    height: 180px;
+    margin: 0 auto;
+
+    background: linear-gradient(
+        to right,
+        #064d1a 0%,
+        #0bdc35 25%,
+        #63ff67 50%,
+        #13d936 70%,
+        #064d1a 100%
+    );
+
+    border-radius: 100%;
+
+    box-shadow:
+        0 0 6px rgba(0, 255, 60, 0.9),
+        0 0 14px rgba(0, 255, 60, 0.6),
+        0 0 25px rgba(0, 255, 60, 0.25);
+
+    transform-origin: bottom center;
+
+    /* Un poquito más natural */
+    transform: rotate(-1.5deg);
+}
+
+/* Brillito que recorre el tallo */
+.tallo-glow::before {
+    content: "";
+    position: absolute;
+
+    top: 5px;
+    left: 2px;
+
+    width: 2px;
+    height: 92%;
+
+    background: rgba(190, 255, 190, 0.65);
+
+    border-radius: 50%;
+
+    filter: blur(0.5px);
+}
+
+/* Base ligeramente más ancha */
+.tallo-glow::after {
+    content: "";
+    position: absolute;
+
+    bottom: -2px;
+    left: -2px;
+
+    width: 12px;
+    height: 18px;
+
+    background: linear-gradient(
+        to top,
+        #075d20,
+        #0fe83b
+    );
+
+    border-radius: 50%;
+    
+    opacity: 0.9;
+
+    box-shadow:
+        0 0 8px rgba(0, 255, 60, 0.5);
+}
+
+
+/* El tallo central un poquito más elegante */
+.central .tallo-glow {
+    height: 230px;
+    transform: rotate(0deg);
+}
+
+/* Los laterales ligeramente inclinados */
+.izquierda .tallo-glow {
+    transform: rotate(-2.5deg);
+}
+
+.derecha .tallo-glow {
+    transform: rotate(2.5deg);
+}
+.central .tallo-glow { height: 230px; }
+
+.hoja-glow { position: absolute; bottom: 50px; width: 35px; height: 15px; background: #0f0; border-radius: 0 50% 0 50%; box-shadow: 0 0 10px #0f0; }
+.h-izq { left: -30px; transform: rotate(-30deg); }
+.h-der { right: -30px; transform: rotate(30deg) scaleX(-1); }
+
+.cabeza-flor { position: absolute; top: -15px; left: 40%; transform: translateX(-50%); width: 20px; height: 0; z-index: 10; }
+
+.petalo-glow { 
+    position: absolute;
+
+    /* Tamaño del pétalo */
+    width: 28px;
+    height: 62px;
+
+    /* Lo colocamos exactamente desde el centro */
+    left: -14px;
+    bottom: 0;
+
+    background: #ffea00;
+
+    /* Forma más redonda y bonita */
+    border-radius: 50% 50% 45% 45%;
+
+    /* Todos giran alrededor de su base */
+    transform-origin: 50% 100%;
+
+    box-shadow:
+        0 0 8px #ffea00,
+        0 0 18px #ffb300;
+
+    opacity: 0;
+}
+.centro-flor { 
+    position: absolute;
+    top: -18px;
+    left: -18px;
+    width: 36px;
+    height: 36px;
+
+    background: #3e2723;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 8px #000 inset,
+        0 0 12px #ffea00;
+
+    z-index: 15; 
+}
+@keyframes mecer-glow { 0% { transform: translateX(-50%) rotate(-3deg); } 100% { transform: translateX(-50%) rotate(3deg); } }
+.flor-glow.mostrar .tallo-glow {
+    animation: movimientoTallo 4s infinite ease-in-out alternate;
+}
+
+@keyframes movimientoTallo {
+    0% {
+        filter: brightness(0.9);
+    }
+
+    50% {
+        filter: brightness(1.15);
+    }
+
+    100% {
+        filter: brightness(1);
+    }
+}

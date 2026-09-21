@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para ti...</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <audio id="musicaFondo" src="musica.mp3" loop></audio>
+
+    <div id="pantalla-inicio" class="pantalla activa">
+        <button id="btn-iniciar">
+            <span class="icono-carta">💌</span>
+            <span class="texto-carta">Tienes una carta...<br><small>(Toca para abrir)</small></span>
+        </button>
+    </div>
+
+    <div id="pantalla-peonia" class="pantalla oculta">
+        <div id="tallo-peonia">
+            <div class="hoja-p hoja-izq"></div>
+            <div class="hoja-p hoja-der"></div>
+        </div>
+        <div id="mensaje-peonia">✨ Toca la peonía ✨</div>
+    </div>
+
+    <div id="pantalla-constelacion" class="pantalla oculta">
+        <canvas id="lienzo-estrellas"></canvas>
+        <div id="mensaje-principal" class="mensaje-flotante oculto">
+            Feliz <span>21 de septiembre</span>.<br>Quería regalarte algo que durara un poco más.
+        </div>
+        <div id="indicacion-constelacion" class="oculto">✨ Conecta las estrellas ✨</div>
+        <div id="mensaje-invitacion" class="mensaje-flotante oculto">
+            Ha sido muy lindo coincidir.<br>
+            Me gustaría tener la oportunidad de descubrir<br>estrellas super bonitas junto a usted.
+        </div>
+    </div>
+
+    <!-- La Escena Final Aesthetic -->
+    <div id="pantalla-planta" class="pantalla oculta">
+        <div class="estrellas-estaticas"></div>
+        <canvas id="lienzo-magico"></canvas>
+        
+        <div id="titulo-final" class="oculto">P A R A &nbsp; T I &nbsp; ❤️</div>
+
+<!-- CONSTELACIÓN ROMÁNTICA FINAL -->
+<div id="constelacion-final" class="oculto">
+
+    <svg class="lineas-constelacion-final" viewBox="0 0 300 150">
+        <line x1="55" y1="75" x2="105" y2="45"></line>
+        <line x1="105" y1="45" x2="150" y2="75"></line>
+        <line x1="150" y1="75" x2="195" y2="45"></line>
+        <line x1="195" y1="45" x2="245" y2="75"></line>
+        <line x1="105" y1="45" x2="150" y2="115"></line>
+        <line x1="150" y1="115" x2="195" y2="45"></line>
+    </svg>
+
+    <div class="estrella-final estrella-1">✦</div>
+    <div class="estrella-final estrella-2">✦</div>
+    <div class="estrella-final estrella-3">✦</div>
+    <div class="estrella-final estrella-4">✦</div>
+    <div class="estrella-final estrella-5">✦</div>
+    <div class="estrella-final estrella-6">✦</div>
+
+    <div class="frase-final">
+        Hay encuentros que parecen<br>
+        escritos en las estrellas.
+    </div>
+
+</div>
+        
+<div class="jardin-brillante">
+            <div class="flor-glow izquierda">
+                <div class="tallo-glow"></div>
+                <div class="hoja-glow h-izq"></div>
+                <div class="cabeza-flor"><div class="centro-flor"></div></div>
+            </div>
+            <div class="flor-glow central">
+                <div class="tallo-glow"></div>
+                <div class="hoja-glow h-izq"></div>
+                <div class="hoja-glow h-der"></div>
+                <div class="cabeza-flor"><div class="centro-flor"></div></div>
+            </div>
+            <div class="flor-glow derecha">
+                <div class="tallo-glow"></div>
+                <div class="hoja-glow h-der"></div>
+                <div class="cabeza-flor"><div class="centro-flor"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
