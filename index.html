@@ -2,92 +2,409 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Para ti...</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0a0e1d">
+    <title>Para ti ✦ Unas flores guardadas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=JetBrains+Mono:wght@300;400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <audio id="musicaFondo" src="musica.mp3" loop></audio>
+<body data-mundo="prologo">
+    <!-- Música principal (Piel Canela) y reproductor para las canciones de cada recuerdo -->
+    <audio id="musicaFondo" src="musica.mp3" loop preload="auto"></audio>
+    <audio id="musicaRecuerdo" loop preload="none"></audio>
 
-    <div id="pantalla-inicio" class="pantalla activa">
-        <button id="btn-iniciar">
-            <span class="icono-carta">💌</span>
-            <span class="texto-carta">Tienes una carta...<br><small>(Toca para abrir)</small></span>
+    <!-- Capa de mundos / ambientes románticos que cambia en cada capítulo y tarjeta -->
+    <div id="capa-mundo" class="capa-mundo" aria-hidden="true"></div>
+    <canvas id="bg-ambiente" aria-hidden="true"></canvas>
+
+    <!-- HUD superior discreto -->
+    <header id="hud" class="hud oculto">
+        <div class="hud-progreso" id="hud-progreso" aria-label="Progreso de la carta">
+            <button class="nodo-progreso activo" data-cap="1" aria-label="Capítulo 1: Nuestra órbita"></button>
+            <span class="linea-progreso"></span>
+            <button class="nodo-progreso" data-cap="2" aria-label="Capítulo 2: Orión"></button>
+            <span class="linea-progreso"></span>
+            <button class="nodo-progreso" data-cap="3" aria-label="Capítulo 3: Recuerdos"></button>
+            <span class="linea-progreso"></span>
+            <button class="nodo-progreso" data-cap="4" aria-label="Capítulo 4: Poemas"></button>
+            <span class="linea-progreso"></span>
+            <button class="nodo-progreso" data-cap="5" aria-label="Capítulo 5: Frasco de luciérnagas"></button>
+            <span class="linea-progreso"></span>
+            <button class="nodo-progreso" data-cap="6" aria-label="Capítulo 6: Vinilo Piel Canela"></button>
+            <span class="linea-progreso"></span>
+            <button class="nodo-progreso" data-cap="7" aria-label="Capítulo 7: Tus flores amarillas"></button>
+            <span class="linea-progreso"></span>
+            <button class="nodo-progreso" data-cap="8" aria-label="Capítulo 8: Carta final"></button>
+        </div>
+
+        <button id="btn-musica" class="btn-musica" aria-label="Pausar o reproducir música">
+            <span class="ondas" id="ondas-musica">
+                <i></i><i></i><i></i>
+            </span>
+            <span class="txt-musica" id="txt-musica-hud">Piel Canela</span>
         </button>
-    </div>
+    </header>
 
-    <div id="pantalla-peonia" class="pantalla oculta">
-        <div id="tallo-peonia">
-            <div class="hoja-p hoja-izq"></div>
-            <div class="hoja-p hoja-der"></div>
-        </div>
-        <div id="mensaje-peonia">✨ Toca la peonía ✨</div>
-    </div>
+    <!-- ========================================================= -->
+    <!-- PRÓLOGO: EL SOBRE GUARDADO                                -->
+    <!-- ========================================================= -->
+    <section id="cap-0" class="capitulo activo">
+        <div class="contenedor-prologo">
+            <div class="etiqueta-suave">Una carta guardada</div>
 
-    <div id="pantalla-constelacion" class="pantalla oculta">
-        <canvas id="lienzo-estrellas"></canvas>
-        <div id="mensaje-principal" class="mensaje-flotante oculto">
-            Feliz <span>21 de septiembre</span>.<br>Quería regalarte algo que durara un poco más.
-        </div>
-        <div id="indicacion-constelacion" class="oculto">✨ Conecta las estrellas ✨</div>
-        <div id="mensaje-invitacion" class="mensaje-flotante oculto">
-            Ha sido muy lindo coincidir.<br>
-            Me gustaría tener la oportunidad de descubrir<br>estrellas super bonitas junto a usted.
-        </div>
-    </div>
-
-    <!-- La Escena Final Aesthetic -->
-    <div id="pantalla-planta" class="pantalla oculta">
-        <div class="estrellas-estaticas"></div>
-        <canvas id="lienzo-magico"></canvas>
-        
-        <div id="titulo-final" class="oculto">P A R A &nbsp; T I &nbsp; ❤️</div>
-
-<!-- CONSTELACIÓN ROMÁNTICA FINAL -->
-<div id="constelacion-final" class="oculto">
-
-    <svg class="lineas-constelacion-final" viewBox="0 0 300 150">
-        <line x1="55" y1="75" x2="105" y2="45"></line>
-        <line x1="105" y1="45" x2="150" y2="75"></line>
-        <line x1="150" y1="75" x2="195" y2="45"></line>
-        <line x1="195" y1="45" x2="245" y2="75"></line>
-        <line x1="105" y1="45" x2="150" y2="115"></line>
-        <line x1="150" y1="115" x2="195" y2="45"></line>
-    </svg>
-
-    <div class="estrella-final estrella-1">✦</div>
-    <div class="estrella-final estrella-2">✦</div>
-    <div class="estrella-final estrella-3">✦</div>
-    <div class="estrella-final estrella-4">✦</div>
-    <div class="estrella-final estrella-5">✦</div>
-    <div class="estrella-final estrella-6">✦</div>
-
-    <div class="frase-final">
-        Hay encuentros que parecen<br>
-        escritos en las estrellas.
-    </div>
-
-</div>
-        
-<div class="jardin-brillante">
-            <div class="flor-glow izquierda">
-                <div class="tallo-glow"></div>
-                <div class="hoja-glow h-izq"></div>
-                <div class="cabeza-flor"><div class="centro-flor"></div></div>
+            <div id="sobre-wrapper" class="sobre-wrapper">
+                <div class="sobre-carta" id="sobre-carta">
+                    <div class="sobre-solapa"></div>
+                    <button id="btn-sello" class="sello-lacre" aria-label="Abrir carta">
+                        <svg class="sello-anillo" viewBox="0 0 80 80">
+                            <circle class="anillo-base" cx="40" cy="40" r="36"></circle>
+                            <circle class="anillo-progreso" id="anillo-sello" cx="40" cy="40" r="36"></circle>
+                        </svg>
+                        <span class="sello-simbolo">✦</span>
+                    </button>
+                    <div class="sobre-cuerpo">
+                        <div class="sobre-orbita-decor"></div>
+                        <p class="sobre-destinatario" id="txt-destinatario">Para mi satélite favorito</p>
+                        <p class="sobre-sub">Guardada hasta hoy con mucho cariño</p>
+                    </div>
+                </div>
+                <p class="pista-tactil" id="pista-inicio">Toca el sello para abrirla</p>
             </div>
-            <div class="flor-glow central">
-                <div class="tallo-glow"></div>
-                <div class="hoja-glow h-izq"></div>
-                <div class="hoja-glow h-der"></div>
-                <div class="cabeza-flor"><div class="centro-flor"></div></div>
-            </div>
-            <div class="flor-glow derecha">
-                <div class="tallo-glow"></div>
-                <div class="hoja-glow h-der"></div>
-                <div class="cabeza-flor"><div class="centro-flor"></div></div>
+
+            <div id="nota-ventana" class="nota-ventana oculto-bloque">
+                <p class="etiqueta-suave-card">Antes de empezar…</p>
+                <h1 class="titulo-poetico">Por fin se dio el momento.</h1>
+                <p class="parrafo-prologo">
+                    Empecé a hacer este detallito hace meses para regalarte unas <em>flores amarillas</em> que no se marchitaran… me ganó un poquito la pena y decidí guardarlo esperando una mejor oportunidad.
+                </p>
+                <p class="parrafo-prologo">
+                    Hoy, después de volver a platicar así contigo, sentí que ya era hora de abrir este sobre y enseñarte todo lo que había aquí adentro.
+                </p>
+                <p class="aviso-audifonos">♪ Sube un poquito el volumen para disfrutar las canciones ♪</p>
+                <button class="btn-principal" id="btn-ir-cap1">
+                    <span>Abrir la primera página</span>
+                    <span class="flecha">→</span>
+                </button>
             </div>
         </div>
-    </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CAPÍTULO I: MINIJUEGO ORBITAL (EL GUIÑO AEROESPACIAL)     -->
+    <!-- ========================================================= -->
+    <section id="cap-1" class="capitulo">
+        <div class="layout-capitulo">
+            <div class="cabecera-cap">
+                <span class="etiqueta-telemetria">CAPÍTULO I · LO IMPORTANTE DE UN SATELITE</span>
+                <h2 class="titulo-cap">La estrella azul y su satélite</h2>
+                <p class="subtitulo-cap" id="sub-orbita">Lleva el satélite a la banda brillante y mantenlo ahí 3 segundos.</p>
+            </div>
+
+            <div class="zona-canvas zona-orbita">
+                <canvas id="canvas-orbita"></canvas>
+                <div class="hud-orbita-top">
+                    <span id="etiqueta-mision-orbita" class="badge-mision">RUTA 1 / 3 · ÓRBITA BAJA</span>
+                    <div class="barra-lock-wrap">
+                        <div class="barra-lock-fill" id="barra-lock-fill"></div>
+                    </div>
+                </div>
+                <div class="badge-telemetria-canvas">
+                    <span id="estado-orbita" class="estado-orbita">BUSCANDO RUTA 01...</span>
+                    <span id="lectura-velocidad" class="lectura-velocidad">v = 0.55 v_orb</span>
+                </div>
+            </div>
+
+            <div class="panel-control-orbita">
+                <div class="slider-labels">
+                    <span>Órbita baja</span>
+                    <span class="label-centro">✦ Velocidad orbital ✦</span>
+                    <span>Órbita alta</span>
+                </div>
+                <input type="range" id="slider-velocidad" min="45" max="155" value="55" step="1" aria-label="Velocidad orbital">
+            </div>
+
+            <div id="panel-senales" class="panel-senales">
+                <div class="tabs-senales" id="tabs-senales">
+                    <button class="tab-senal bloqueada" data-idx="0">🔒 Nota 01</button>
+                    <button class="tab-senal bloqueada" data-idx="1">🔒 Nota 02</button>
+                    <button class="tab-senal bloqueada" data-idx="2">🔒 Nota 03</button>
+                </div>
+                <div class="caja-senal">
+                    <p id="texto-senal" class="texto-senal">
+                        Desliza el control hasta alinear el satélite con la banda luminosa y sostenlo 3 segundos para descubrir el primer mensaje.
+                    </p>
+                </div>
+            </div>
+
+            <div class="pie-cap">
+                <button class="btn-principal deshabilitado" id="btn-ir-cap2" disabled>
+                    <span>Mirar el cielo juntos</span>
+                    <span class="flecha">→</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CAPÍTULO II: CARTA CELESTE (ORIÓN REAL INTERACTIVO)       -->
+    <!-- ========================================================= -->
+    <section id="cap-2" class="capitulo">
+        <div class="layout-capitulo">
+            <div class="cabecera-cap">
+                <span class="etiqueta-suave">Capítulo II · Bajo Orión</span>
+                <h2 class="titulo-cap" id="titulo-cap2">Estrellas que ya conoces</h2>
+                <p class="subtitulo-cap" id="subtitulo-cap2">Toca las estrellas destacadas para leer su luz antes de unir la constelación.</p>
+            </div>
+
+            <div class="zona-canvas zona-orion">
+                <canvas id="canvas-orion"></canvas>
+                <div class="contador-orion" id="contador-orion">0 / 4 estrellas observadas</div>
+            </div>
+
+            <div class="tarjeta-estrella" id="tarjeta-estrella">
+                <div class="estrella-meta">
+                    <span id="estrella-nombre" class="estrella-nombre">Cielo de invierno</span>
+                    <span id="estrella-espectro" class="estrella-espectro">CONSTELACIÓN ORIÓN</span>
+                </div>
+                <p id="estrella-nota" class="estrella-nota">
+                    Toca cualquiera de las estrellas con halo pulsante —especialmente la gigante azul al sur— para descubrir qué guardan.
+                </p>
+            </div>
+
+            <div class="pie-cap pie-doble">
+                <button class="btn-secundario oculto-bloque" id="btn-modo-trazar">
+                    <span>Trazar constelación ✦</span>
+                </button>
+                <button class="btn-principal oculto-bloque" id="btn-ir-cap3">
+                    <span>Abrir nuestros recuerdos</span>
+                    <span class="flecha">→</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CAPÍTULO III: TARJETAS DE RECUERDOS (MUNDO + CANCIÓN)     -->
+    <!-- ========================================================= -->
+    <section id="cap-3" class="capitulo">
+        <div class="layout-capitulo layout-recuerdos">
+            <div class="cabecera-cap">
+                <span class="etiqueta-suave">Capítulo III · Pequeños mundos</span>
+                <h2 class="titulo-cap">Tres momentos que guardé</h2>
+                <p class="subtitulo-cap" id="sub-recuerdos">Toca cada tarjetita para entrar en su recuerdo y escuchar su canción (0 / 3)</p>
+            </div>
+
+            <div class="lista-recuerdos scroll-elegante" id="lista-recuerdos">
+                <!-- Se genera dinámicamente desde CONFIG.recuerdos -->
+            </div>
+
+            <div class="pie-cap">
+                <button class="btn-principal deshabilitado" id="btn-ir-cap4" disabled>
+                    <span>Leer los versos</span>
+                    <span class="flecha">→</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CAPÍTULO IV: CUATRO POEMAS CON RIMA Y TOQUE NERDO         -->
+    <!-- ========================================================= -->
+    <section id="cap-4" class="capitulo">
+        <div class="layout-capitulo layout-poesia">
+            <div class="cabecera-cap">
+                <span class="etiqueta-suave">Capítulo IV · Cuaderno de versos</span>
+                <h2 class="titulo-cap">Cuatro poemas escritos para ti</h2>
+                <p class="subtitulo-cap">No soy poeta como tú, pero prometo que estos sí riman (y traen historia real).</p>
+            </div>
+
+            <div class="lector-poema scroll-elegante" id="lector-poema">
+                <div class="poema-encabezado">
+                    <span class="poema-num" id="poema-num">I / IV</span>
+                    <span class="poema-tag" id="poema-tag">COLOR &amp; LUZ</span>
+                </div>
+                <h3 class="poema-titulo" id="poema-titulo"></h3>
+                <div class="poema-cuerpo" id="poema-cuerpo"></div>
+                <div class="poema-nota-pie" id="poema-nota-pie"></div>
+            </div>
+
+            <div class="controles-poema">
+                <button class="btn-icono" id="btn-poema-prev" aria-label="Poema anterior">←</button>
+                <div class="indicadores-poema" id="indicadores-poema"></div>
+                <button class="btn-icono" id="btn-poema-next" aria-label="Siguiente poema">→</button>
+            </div>
+
+            <div class="pie-cap">
+                <button class="btn-principal deshabilitado" id="btn-ir-cap5" disabled>
+                    <span>Abrir el frasco de luciérnagas</span>
+                    <span class="flecha">→</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CAPÍTULO V: EL FRASCO DE LUCIÉRNAGAS Y PAPELITOS          -->
+    <!-- ========================================================= -->
+    <section id="cap-5" class="capitulo">
+        <div class="layout-capitulo">
+            <div class="cabecera-cap">
+                <span class="etiqueta-suave">Capítulo V · Cosas bonitas</span>
+                <h2 class="titulo-cap">Un frasco de luciérnagas</h2>
+                <p class="subtitulo-cap" id="sub-frasco">Toca el frasco para liberar una luciérnaga y leer un papelito (0 / 5)</p>
+            </div>
+
+            <div class="zona-canvas zona-frasco">
+                <canvas id="canvas-frasco"></canvas>
+                <div class="contador-frasco" id="contador-frasco">0 / 5 papelitos</div>
+            </div>
+
+            <div class="papelito-card" id="papelito-card">
+                <span class="papelito-num" id="papelito-num">✦ Nota doblada ✦</span>
+                <p id="papelito-texto" class="papelito-texto">
+                    Aquí dentro guardé cinco pequeñas razones y detalles que me sacan una sonrisa contigo. Toca el vidrio para abrir el primero.
+                </p>
+            </div>
+
+            <div class="pie-cap">
+                <button class="btn-principal deshabilitado" id="btn-ir-cap6" disabled>
+                    <span>Escuchar el vinilo</span>
+                    <span class="flecha">→</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CAPÍTULO VI: VINILO INTERACTIVO DE PIEL CANELA            -->
+    <!-- ========================================================= -->
+    <section id="cap-6" class="capitulo">
+        <div class="layout-capitulo layout-vinilo">
+            <div class="cabecera-cap">
+                <span class="etiqueta-suave">Capítulo VI · La canción de fondo</span>
+                <h2 class="titulo-cap">El disco que suena bajito</h2>
+                <p class="subtitulo-cap">Elige un verso para mover la aguja a ese momento exacto de la canción.</p>
+            </div>
+
+            <div class="tocadiscos-wrap">
+                <div class="tocadiscos-plato" id="btn-vinilo" role="button" tabindex="0" aria-label="Pausar o reproducir vinilo">
+                    <div class="vinilo-disco girando" id="vinilo-disco">
+                        <div class="vinilo-surcos"></div>
+                        <div class="vinilo-etiqueta">
+                            <div class="etiqueta-arriba">
+                                <span class="etiqueta-lado">LADO A</span>
+                                <span class="etiqueta-titulo-disco">Piel Canela</span>
+                            </div>
+                            <div class="etiqueta-abajo">
+                                <span class="etiqueta-sub-disco">para ti ✦</span>
+                            </div>
+                        </div>
+                        <div class="vinilo-centro"></div>
+                    </div>
+                    <div class="vinilo-brillo"></div>
+                    <div class="brazo-aguja puesto" id="brazo-aguja">
+                        <div class="brazo-base"></div>
+                        <div class="brazo-vara"></div>
+                        <div class="brazo-cabezal"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-vinilo">
+                <div class="tabs-vinilo" id="tabs-vinilo">
+                    <button class="tab-vinilo activo" data-idx="0">Verso I <span>0:17</span></button>
+                    <button class="tab-vinilo" data-idx="1">Verso II <span>0:35</span></button>
+                    <button class="tab-vinilo" data-idx="2">Verso III <span>2:00</span></button>
+                </div>
+                <blockquote class="verso-cancion" id="verso-cancion"></blockquote>
+                <p class="nota-vinilo" id="nota-vinilo"></p>
+            </div>
+
+            <div class="pie-cap">
+                <button class="btn-principal" id="btn-ir-cap7">
+                    <span>Recibir tus flores amarillas</span>
+                    <span class="flecha">→</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CAPÍTULO VII: EL RAMO DE FLORES AMARILLAS (JARDÍN CÁLIDO) -->
+    <!-- ========================================================= -->
+    <section id="cap-7" class="capitulo">
+        <div class="layout-capitulo">
+            <div class="cabecera-cap">
+                <span class="etiqueta-suave">Capítulo VII · Tus flores amarillas</span>
+                <h2 class="titulo-cap">Un ramo que nunca se marchita</h2>
+                <p class="subtitulo-cap" id="sub-peonia">Como no me sé tu flor favorita… toca la pantalla para armar tu ramo (0 / 5)</p>
+            </div>
+
+            <div class="zona-canvas zona-peonia">
+                <canvas id="canvas-peonia"></canvas>
+                <div class="etiqueta-flor-activa" id="etiqueta-flor-activa">✦ Toca para hacer brotar la primera flor ✦</div>
+            </div>
+
+            <div class="caja-verso-peonia">
+                <p id="texto-peonia" class="texto-peonia">
+                    Hay flores que duran tres días en agua… y otras que esperaron pacientes hasta el momento exacto para florecer juntas.
+                </p>
+            </div>
+
+            <div class="pie-cap">
+                <button class="btn-principal deshabilitado" id="btn-ir-cap8" disabled>
+                    <span>Abrir la última nota</span>
+                    <span class="flecha">→</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CAPÍTULO VIII: CARTA FINAL SINCERA                        -->
+    <!-- ========================================================= -->
+    <section id="cap-8" class="capitulo">
+        <canvas id="canvas-final" class="canvas-final-bg" aria-hidden="true"></canvas>
+        <div class="layout-capitulo layout-final">
+            <div class="carta-final-card">
+                <div class="etiqueta-suave-card">Para cerrar esta carta</div>
+                <h2 class="titulo-final">Ahora sí, lo que te quería decir</h2>
+
+                <div class="carta-scroll scroll-elegante" id="carta-scroll">
+                    <!-- Se llena dinámicamente desde CONFIG.cartaFinal -->
+                </div>
+
+                <div class="cita-cancion">
+                    “Que se quede el infinito sin estrellas…<br>
+                    mientras siga teniendo la suerte de coincidir contigo.”
+                </div>
+
+                <div class="acciones-finales" id="acciones-finales">
+                    <button class="btn-estrella" id="btn-aceptar-orbita">
+                        <span>Aceptar las flores y el plan ✦</span>
+                    </button>
+                    <button class="btn-texto-suave" id="btn-reiniciar">
+                        Volver a recorrer la carta ↺
+                    </button>
+                </div>
+
+                <div id="respuesta-confirmada" class="respuesta-confirmada oculto-bloque">
+                    <p class="confirmacion-titulo">✦ Plan confirmado ✦</p>
+                    <p class="confirmacion-sub">
+                        Prometo llevar datos curiosos, buena plática y unas flores de verdad muy pronto.
+                    </p>
+                    <button class="btn-principal" id="btn-enviar-respuesta">
+                        <span id="txt-btn-respuesta">Mandar respuesta ✦</span>
+                    </button>
+                    <button class="btn-texto-suave" id="btn-reiniciar-2">
+                        Volver a ver el ramo y la carta ↺
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <script src="script.js"></script>
 </body>

@@ -1,391 +1,939 @@
-* { margin: 0; padding: 0; box-sizing: border-box; }
+/* ============================================================
+   SISTEMA MULTIMUNDO ROMÁNTICO, POÉTICO Y BOTÁNICO
+   Scrollbars personalizados elegantes · Vinilo sincronizado
+   100% optimizado para móvil y escritorio.
+   ============================================================ */
 
-body {
-    background-color: #020617; color: #fff;
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    overflow: hidden; height: 100vh; width: 100vw;
-    display: flex; justify-content: center; align-items: center;
-    user-select: none; -webkit-user-select: none;
+:root {
+    --panel-bg: rgba(14, 16, 30, 0.68);
+    --panel-border: rgba(242, 210, 130, 0.25);
+    --gold: #ecc974;
+    --gold-bright: #ffebb0;
+    --blue-star: #7cc8ff;
+    --blue-core: #d9f0ff;
+    --blue-glow: rgba(96, 178, 255, 0.45);
+    --purple-accent: #c298ff;
+    --rose-warm: #f2a7b8;
+    --ivory: #f8f2e4;
+    --text-soft: #dfd8ca;
+    --muted: #a6a3b8;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-.pantalla {
-    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-    display: flex; justify-content: center; align-items: center;
-    transition: opacity 2s ease-in-out; opacity: 0; pointer-events: none; z-index: 1;
-}
-.pantalla.activa { opacity: 1; pointer-events: all; z-index: 10; }
-
-/* --- CARTITA --- */
-#btn-iniciar { background: #fdfbf7; color: #5c4033; border: none; padding: 30px 40px; border-radius: 10px; cursor: pointer; outline: none; box-shadow: 0 10px 20px rgba(0,0,0,0.3), inset 0 0 0 2px #d3a275; display: flex; flex-direction: column; align-items: center; gap: 15px; transition: all 0.3s ease; }
-#btn-iniciar:active { transform: scale(0.95); }
-.icono-carta { font-size: 3rem; }
-.texto-carta { font-family: 'Georgia', serif; font-size: 1.3rem; font-style: italic; line-height: 1.4; }
-
-/* --- PEONÍA --- */
-#pantalla-peonia { transition: transform 2s ease-in, opacity 1.5s ease; }
-#pantalla-peonia.zoom-out { transform: scale(1.5); opacity: 0; pointer-events: none; }
-#centro-peonia { position: relative; width: 0; height: 0; z-index: 10; }
-#tallo-peonia { position: absolute; top: 50%; width: 8px; height: 0; background: linear-gradient(to right, #4caf50, #2e7d32); border-radius: 0 0 10px 10px; transition: height 2s ease-out; z-index: 1; }
-#tallo-peonia.crecer { height: 220px; }
-.hoja-p { position: absolute; width: 35px; height: 20px; background: #4caf50; transition: transform 1.5s ease-out 1s; transform: scale(0); }
-.hoja-izq { left: -30px; top: 50px; border-radius: 0 50% 0 50%; transform-origin: right bottom; }
-.hoja-der { right: -30px; top: 90px; border-radius: 50% 0 50% 0; transform-origin: left bottom; }
-#tallo-peonia.crecer .hoja-izq { transform: scale(1) rotate(-15deg); }
-#tallo-peonia.crecer .hoja-der { transform: scale(1) rotate(15deg); }
-.petalo-peonia { position: absolute; bottom: 0; left: -30px; width: 60px; height: 80px; border-radius: 50% 50% 20% 20%; background: linear-gradient(to top, #fbc02d, #fff59d); box-shadow: 0 0 10px rgba(0,0,0,0.1); transform-origin: bottom center; opacity: 0; transition: all 1.5s ease-out; }
-#mensaje-peonia { position: absolute; bottom: 15%; font-family: 'Georgia', serif; font-style: italic; color: #ffd700; font-size: 1.2rem; opacity: 0; text-shadow: 0 0 10px rgba(255, 215, 0, 0.4); pointer-events: none; transition: opacity 2s ease-in; }
-#mensaje-peonia.mostrar { opacity: 1; animation: latido 2s infinite ease-in-out; }
-@keyframes latido { 0%, 100% { transform: scale(1); opacity: 0.6; } 50% { transform: scale(1.05); opacity: 1; } }
-
-/* --- CONSTELACIÓN --- */
-#pantalla-constelacion { background: radial-gradient(circle at center, #0f172a 0%, #020617 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; }
-#lienzo-estrellas { position: absolute; top: 0; left: 0; z-index: 1; }
-.mensaje-flotante { position: absolute; z-index: 2; text-align: center; font-family: 'Georgia', serif; color: #fff9e6; text-shadow: 0 0 15px rgba(255, 215, 0, 0.4); line-height: 1.8; letter-spacing: 1.5px; opacity: 0; transition: opacity 3s ease-in, transform 3s ease-out; pointer-events: none; }
-#mensaje-principal { top: 15%; font-size: 1.4rem; transform: translateY(10px); }
-#mensaje-principal.mostrar { opacity: 1; transform: translateY(0); }
-#mensaje-principal span { color: #fbc02d; font-style: italic; font-weight: bold; }
-#indicacion-constelacion { position: absolute; bottom: 20%; z-index: 2; color: #94a3b8; font-family: 'Segoe UI', sans-serif; font-size: 1rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0; pointer-events: none; transition: opacity 2s ease-in; }
-#indicacion-constelacion.mostrar { opacity: 0.7; animation: pulsarText 2.5s infinite ease-in-out; }
-@keyframes pulsarText { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.9; } }
-#mensaje-invitacion { bottom: 8%; font-size: 1.2rem; color: #e2e8f0; transform: translateY(10px); width: 90%; }
-#mensaje-invitacion.mostrar { opacity: 1; transform: translateY(0); }
-
-/* --- FLORES NEÓN BRILLANTES EN EL ESPACIO --- */
-#pantalla-planta { background: radial-gradient(circle at center, #020617 0%, #000000 100%); flex-direction: column; justify-content: flex-end; }
-.estrellas-estaticas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)), radial-gradient(1px 1px at 40px 70px, #fff, rgba(0,0,0,0)), radial-gradient(1px 1px at 90px 40px, #fff, rgba(0,0,0,0)), radial-gradient(2px 2px at 160px 120px, #ddd, rgba(0,0,0,0)); background-repeat: repeat; background-size: 200px 200px; opacity: 0.3; z-index: 0; }
-#lienzo-magico { position: absolute; top: 0; left: 0; z-index: 1; pointer-events: none; }
-
-#titulo-final { position: absolute; top: 15%; font-family: 'Segoe UI', sans-serif; font-size: 1.8rem; color: #fff; letter-spacing: 4px; z-index: 20; text-shadow: 0 0 10px #fff, 0 0 20px #ffea00, 0 0 40px #ffea00; opacity: 0; transition: opacity 3s ease-in; }
-/* --- CONSTELACIÓN ROMÁNTICA DE LA ESCENA FINAL --- */
-
-#constelacion-final {
-    position: absolute;
-    top: 30%;
-    left: 50%;
-    width: 320px;
-    height: 210px;
-    transform: translateX(-50%) translateY(20px);
-    opacity: 0;
-    z-index: 12;
-    pointer-events: none;
-    transition: opacity 3s ease, transform 3s ease;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
 }
 
-#constelacion-final.mostrar {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-}
-
-/* Líneas entre las estrellas */
-.lineas-constelacion-final {
-    position: absolute;
-    top: 0;
-    left: 10px;
-    width: 300px;
-    height: 150px;
-    overflow: visible;
-}
-
-.lineas-constelacion-final line {
-    stroke: rgba(255, 215, 0, 0.35);
-    stroke-width: 1;
-    filter: drop-shadow(0 0 3px rgba(255, 215, 0, 0.5));
-    stroke-dasharray: 150;
-    stroke-dashoffset: 150;
-    animation: dibujarConstelacionFinal 2s ease forwards;
-}
-
-@keyframes dibujarConstelacionFinal {
-    to {
-        stroke-dashoffset: 0;
-    }
-}
-
-/* Estrellas */
-.estrella-final {
-    position: absolute;
-    color: #fff8c4;
-    font-size: 18px;
-    text-shadow:
-        0 0 5px #fff,
-        0 0 12px #ffd700,
-        0 0 25px #ffea00;
-    opacity: 0;
-    animation:
-        aparecerEstrellaFinal 1s ease forwards,
-        brillarEstrellaFinal 2.5s infinite ease-in-out;
-}
-
-/* Posiciones */
-.estrella-1 {
-    left: 45px;
-    top: 62px;
-    animation-delay: 0.3s, 1.3s;
-}
-
-.estrella-2 {
-    left: 95px;
-    top: 32px;
-    animation-delay: 0.5s, 1.5s;
-}
-
-.estrella-3 {
-    left: 140px;
-    top: 62px;
-    animation-delay: 0.7s, 1.7s;
-}
-
-.estrella-4 {
-    left: 185px;
-    top: 32px;
-    animation-delay: 0.9s, 1.9s;
-}
-
-.estrella-5 {
-    left: 235px;
-    top: 62px;
-    animation-delay: 1.1s, 2.1s;
-}
-
-.estrella-6 {
-    left: 140px;
-    top: 102px;
-    font-size: 14px;
-    animation-delay: 1.3s, 2.3s;
-}
-
-@keyframes aparecerEstrellaFinal {
-    from {
-        opacity: 0;
-        transform: scale(0);
-    }
-
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-@keyframes brillarEstrellaFinal {
-    0%, 100% {
-        opacity: 0.45;
-        transform: scale(0.9);
-    }
-
-    50% {
-        opacity: 1;
-        transform: scale(1.15);
-    }
-}
-
-/* Frase */
-.frase-final {
-    position: absolute;
-    top: 145px;
+html, body {
     width: 100%;
-    text-align: center;
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background-color: #080b18;
+    color: var(--ivory);
+    font-family: var(--font-sans);
+    user-select: none;
+    -webkit-user-select: none;
+}
 
-    font-family: 'Georgia', serif;
-    font-size: 1rem;
-    font-style: italic;
-    line-height: 1.8;
-    letter-spacing: 1px;
+/* ============================================================
+   SCROLLBAR ELEGANTE Y SUTIL (ADIÓS BARRA BLANCA FEA)
+   ============================================================ */
+.scroll-elegante {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(236, 201, 116, 0.34) transparent;
+}
 
-    color: #fff9e6;
+.scroll-elegante::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
 
-    text-shadow:
-        0 0 8px rgba(255, 255, 255, 0.35),
-        0 0 18px rgba(255, 215, 0, 0.3);
+.scroll-elegante::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 8px 0;
+}
 
+.scroll-elegante::-webkit-scrollbar-thumb {
+    background: rgba(236, 201, 116, 0.28);
+    border-radius: 999px;
+}
+
+.scroll-elegante::-webkit-scrollbar-thumb:hover {
+    background: rgba(236, 201, 116, 0.52);
+}
+
+.scroll-elegante::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+/* ============================================================
+   MUNDOS VISUALES (TRANSICIÓN SUAVE DE ATMÓSFERA)
+   ============================================================ */
+.capa-mundo {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    transition: background 1.2s ease;
+    background: radial-gradient(circle at 50% 25%, #191a36 0%, #090b18 78%);
+}
+
+body[data-mundo="prologo"] .capa-mundo {
+    background:
+        radial-gradient(circle at 50% 28%, rgba(236, 201, 116, 0.14) 0%, transparent 52%),
+        radial-gradient(circle at 50% 75%, rgba(162, 108, 175, 0.14) 0%, transparent 58%),
+        linear-gradient(160deg, #12152a 0%, #0c0e1c 55%, #14101e 100%);
+}
+
+body[data-mundo="espacio"] .capa-mundo {
+    background: radial-gradient(circle at 50% 26%, #0d1a3a 0%, #040814 78%);
+}
+
+/* Mundo base de recuerdos: atardecer melocotón y lavanda */
+body[data-mundo="recuerdos"] .capa-mundo {
+    background:
+        radial-gradient(circle at 20% 20%, rgba(244, 176, 134, 0.22), transparent 52%),
+        radial-gradient(circle at 80% 80%, rgba(176, 124, 210, 0.22), transparent 55%),
+        linear-gradient(165deg, #1f1728 0%, #191221 50%, #241922 100%);
+}
+
+/* Tarjeta 1: Tarde de lluvia suave y labial rojo (ámbar + carmesí cálido) */
+body[data-mundo="recuerdo-lluvia"] .capa-mundo {
+    background:
+        radial-gradient(circle at 24% 22%, rgba(226, 98, 122, 0.28), transparent 54%),
+        radial-gradient(circle at 78% 78%, rgba(246, 194, 124, 0.24), transparent 55%),
+        linear-gradient(165deg, #27151c 0%, #19131c 55%, #231618 100%);
+}
+
+/* Tarjeta 2: Miércoles temprano en CU (bosque suave + sol dorado) */
+body[data-mundo="recuerdo-miercoles"] .capa-mundo {
+    background:
+        radial-gradient(circle at 75% 20%, rgba(246, 206, 124, 0.28), transparent 54%),
+        radial-gradient(circle at 22% 82%, rgba(102, 168, 128, 0.24), transparent 55%),
+        linear-gradient(165deg, #16221c 0%, #131b18 52%, #221d15 100%);
+}
+
+/* Tarjeta 3: Terciopelo morado y vino de madrugada */
+body[data-mundo="recuerdo-madrugada"] .capa-mundo {
+    background:
+        radial-gradient(circle at 30% 22%, rgba(186, 126, 255, 0.28), transparent 55%),
+        radial-gradient(circle at 78% 76%, rgba(216, 74, 112, 0.26), transparent 56%),
+        linear-gradient(165deg, #1d102c 0%, #1a0d20 55%, #26101d 100%);
+}
+
+body[data-mundo="poesia"] .capa-mundo {
+    background:
+        radial-gradient(circle at 50% 18%, rgba(188, 146, 232, 0.16), transparent 54%),
+        radial-gradient(circle at 50% 88%, rgba(236, 201, 116, 0.12), transparent 50%),
+        linear-gradient(170deg, #151428 0%, #0e0e1c 60%, #181220 100%);
+}
+
+body[data-mundo="frasco"] .capa-mundo {
+    background:
+        radial-gradient(circle at 50% 52%, rgba(246, 202, 104, 0.20), transparent 50%),
+        radial-gradient(circle at 50% 100%, rgba(44, 88, 66, 0.34), transparent 58%),
+        linear-gradient(175deg, #0b1918 0%, #0f231e 55%, #162419 100%);
+}
+
+body[data-mundo="vinilo"] .capa-mundo {
+    background:
+        radial-gradient(circle at 50% 35%, rgba(232, 152, 92, 0.22), transparent 54%),
+        radial-gradient(circle at 20% 85%, rgba(154, 46, 72, 0.26), transparent 56%),
+        linear-gradient(165deg, #221015 0%, #170c10 55%, #261412 100%);
+}
+
+body[data-mundo="flores"] .capa-mundo {
+    background:
+        radial-gradient(circle at 50% 42%, rgba(255, 214, 128, 0.24), transparent 54%),
+        radial-gradient(circle at 18% 18%, rgba(226, 134, 162, 0.22), transparent 52%),
+        radial-gradient(circle at 82% 80%, rgba(164, 122, 208, 0.22), transparent 55%),
+        linear-gradient(170deg, #271828 0%, #241923 48%, #1d1a16 100%);
+}
+
+body[data-mundo="final"] .capa-mundo {
+    background:
+        radial-gradient(circle at 50% 18%, rgba(246, 198, 126, 0.20), transparent 52%),
+        radial-gradient(circle at 80% 84%, rgba(212, 118, 148, 0.20), transparent 55%),
+        linear-gradient(165deg, #201524 0%, #16111e 55%, #22161c 100%);
+}
+
+#bg-ambiente {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ============================================================
+   HUD SUPERIOR
+   ============================================================ */
+.hud {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: max(12px, env(safe-area-inset-top)) 14px 10px;
+    background: linear-gradient(to bottom, rgba(10, 10, 20, 0.72), rgba(10, 10, 20, 0));
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.hud.oculto {
     opacity: 0;
-    transform: translateY(10px);
-    transition: opacity 3s ease 1s, transform 3s ease 1s;
+    transform: translateY(-12px);
+    pointer-events: none;
 }
 
-#constelacion-final.mostrar .frase-final {
-    opacity: 0.9;
-    transform: translateY(0);
+.hud-progreso {
+    display: flex;
+    align-items: center;
+    gap: 3px;
 }
 
-/* En móviles */
-@media (max-width: 600px) {
-
-    #constelacion-final {
-        width: 290px;
-        top: 29%;
-    }
-
-    .lineas-constelacion-final {
-        left: -5px;
-        transform: scale(0.93);
-    }
-
-    .frase-final {
-        font-size: 0.92rem;
-    }
-}
-#titulo-final.mostrar { opacity: 1; }
-
-.jardin-brillante { position: relative; width: 100%; height: 350px; bottom: 0; display: flex; justify-content: center; align-items: flex-end; z-index: 5; }
-.flor-glow { position: absolute; bottom: -100px; transform-origin: bottom center; opacity: 0; transition: opacity 2s ease, bottom 2s ease-out; }
-.flor-glow.mostrar { opacity: 1; bottom: 0; animation: mecer-glow 4s infinite ease-in-out alternate; }
-.central { left: 50%; transform: translateX(-50%); z-index: 3; }
-.izquierda { left: 25%; transform: translateX(-50%) scale(0.75) rotate(-15deg); z-index: 2; animation-delay: -1s; }
-.derecha { left: 75%; transform: translateX(-50%) scale(0.75) rotate(15deg); z-index: 1; animation-delay: -2s; }
-
-/* --- TALLOS MÁS ORGÁNICOS --- */
-
-.tallo-glow {
-    position: relative;
-
+.nodo-progreso {
     width: 8px;
-    height: 180px;
-    margin: 0 auto;
-
-    background: linear-gradient(
-        to right,
-        #064d1a 0%,
-        #0bdc35 25%,
-        #63ff67 50%,
-        #13d936 70%,
-        #064d1a 100%
-    );
-
-    border-radius: 100%;
-
-    box-shadow:
-        0 0 6px rgba(0, 255, 60, 0.9),
-        0 0 14px rgba(0, 255, 60, 0.6),
-        0 0 25px rgba(0, 255, 60, 0.25);
-
-    transform-origin: bottom center;
-
-    /* Un poquito más natural */
-    transform: rotate(-1.5deg);
+    height: 8px;
+    border-radius: 50%;
+    border: 1px solid rgba(236, 201, 116, 0.5);
+    background: rgba(20, 18, 32, 0.75);
+    cursor: pointer;
+    transition: all 0.35s ease;
+    padding: 0;
+    flex-shrink: 0;
 }
 
-/* Brillito que recorre el tallo */
-.tallo-glow::before {
-    content: "";
-    position: absolute;
+.nodo-progreso.visitado {
+    background: rgba(236, 201, 116, 0.62);
+    border-color: var(--gold);
+}
 
-    top: 5px;
-    left: 2px;
+.nodo-progreso.activo {
+    width: 10px;
+    height: 10px;
+    background: var(--gold-bright);
+    border-color: #fff;
+    box-shadow: 0 0 10px rgba(255, 235, 176, 0.75);
+}
 
+.linea-progreso {
+    width: 8px;
+    height: 1px;
+    background: rgba(236, 201, 116, 0.24);
+}
+
+.btn-musica {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(236, 201, 116, 0.32);
+    background: rgba(16, 16, 28, 0.62);
+    backdrop-filter: blur(8px);
+    color: var(--gold-bright);
+    font-family: var(--font-sans);
+    font-size: 0.71rem;
+    font-weight: 500;
+    cursor: pointer;
+    max-width: 170px;
+    transition: all 0.25s ease;
+}
+
+.txt-musica {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.btn-musica:active { transform: scale(0.96); }
+
+.ondas {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 11px;
+    flex-shrink: 0;
+}
+
+.ondas i {
+    display: block;
     width: 2px;
-    height: 92%;
-
-    background: rgba(190, 255, 190, 0.65);
-
-    border-radius: 50%;
-
-    filter: blur(0.5px);
+    height: 4px;
+    background: var(--gold-bright);
+    border-radius: 2px;
 }
 
-/* Base ligeramente más ancha */
-.tallo-glow::after {
+.ondas.sonando i:nth-child(1) { animation: onda 0.9s infinite ease-in-out; }
+.ondas.sonando i:nth-child(2) { animation: onda 0.7s infinite ease-in-out 0.2s; }
+.ondas.sonando i:nth-child(3) { animation: onda 1.05s infinite ease-in-out 0.4s; }
+
+@keyframes onda {
+    0%, 100% { height: 3px; }
+    50% { height: 11px; }
+}
+
+/* ============================================================
+   SISTEMA DE CAPÍTULOS
+   ============================================================ */
+.capitulo {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(14px);
+    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.capitulo.activo {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(0);
+    z-index: 20;
+}
+
+.layout-capitulo {
+    width: 100%;
+    max-width: 520px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: calc(max(12px, env(safe-area-inset-top)) + 42px) 18px max(16px, env(safe-area-inset-bottom));
+    gap: 10px;
+}
+
+.cabecera-cap { text-align: center; flex-shrink: 0; }
+
+.etiqueta-suave {
+    display: inline-block;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.96rem;
+    letter-spacing: 0.04em;
+    color: var(--gold);
+    margin-bottom: 3px;
+}
+
+.etiqueta-suave-card {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--gold);
+    margin-bottom: 6px;
+}
+
+.etiqueta-telemetria {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    color: var(--blue-star);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    opacity: 0.92;
+}
+
+.titulo-cap {
+    font-family: var(--font-serif);
+    font-size: clamp(1.52rem, 5.2vw, 2.02rem);
+    font-weight: 500;
+    color: var(--ivory);
+    line-height: 1.14;
+}
+
+.subtitulo-cap {
+    margin-top: 4px;
+    font-size: 0.82rem;
+    color: var(--text-soft);
+    opacity: 0.82;
+    line-height: 1.38;
+}
+
+.pie-cap {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 3px;
+}
+
+.pie-doble { gap: 10px; }
+.oculto-bloque { display: none !important; }
+
+/* ============================================================
+   BOTONES
+   ============================================================ */
+.btn-principal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    border: 1px solid rgba(236, 201, 116, 0.58);
+    background: linear-gradient(135deg, rgba(236, 201, 116, 0.22), rgba(242, 167, 184, 0.14));
+    color: var(--ivory);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 22px rgba(236, 201, 116, 0.14);
+    transition: all 0.35s ease;
+}
+
+.btn-principal:hover:not(:disabled) {
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 28px rgba(236, 201, 116, 0.3);
+}
+
+.btn-principal:active:not(:disabled) { transform: scale(0.97); }
+.btn-principal.deshabilitado, .btn-principal:disabled { opacity: 0.32; cursor: not-allowed; box-shadow: none; }
+
+.btn-secundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(124, 200, 255, 0.55);
+    background: rgba(124, 200, 255, 0.12);
+    color: var(--blue-core);
+    font-size: 0.87rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.btn-estrella {
+    width: 100%;
+    padding: 14px 24px;
+    border-radius: 999px;
+    border: 1px solid var(--gold-bright);
+    background: linear-gradient(135deg, rgba(236, 201, 116, 0.34), rgba(226, 134, 162, 0.24));
+    color: #fffdf5;
+    font-family: var(--font-serif);
+    font-size: 1.24rem;
+    font-style: italic;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    box-shadow: 0 0 28px rgba(236, 201, 116, 0.25);
+    transition: all 0.35s ease;
+}
+
+.btn-estrella:active { transform: scale(0.97); }
+
+.btn-texto-suave {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    padding: 7px 14px;
+    cursor: pointer;
+}
+
+.btn-texto-suave:hover { color: var(--gold-bright); }
+
+/* ============================================================
+   PRÓLOGO: SOBRE Y SELLO
+   ============================================================ */
+.contenedor-prologo {
+    width: 100%;
+    max-width: 440px;
+    padding: 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.sobre-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.sobre-wrapper.abriendo { opacity: 0; transform: scale(1.06) translateY(-10px); }
+
+.sobre-carta {
+    position: relative;
+    width: min(335px, 88vw);
+    height: 244px;
+    border-radius: 16px;
+    background: linear-gradient(155deg, #1b1931 0%, #100f1f 100%);
+    border: 1px solid rgba(236, 201, 116, 0.42);
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.58), 0 0 38px rgba(236, 201, 116, 0.10);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 24px;
+}
+
+.sobre-solapa {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 102px;
+    background: linear-gradient(180deg, rgba(236, 201, 116, 0.18), rgba(27, 25, 49, 0.45));
+    clip-path: polygon(0 0, 100% 0, 50% 96%);
+    border-bottom: 1px solid rgba(236, 201, 116, 0.28);
+    transform-origin: top center;
+    transition: transform 0.8s ease;
+    z-index: 2;
+}
+
+.sobre-carta.abierto .sobre-solapa { transform: rotateX(180deg); }
+.sobre-cuerpo { position: relative; z-index: 2; padding: 0 18px; width: 100%; }
+
+.sobre-orbita-decor {
+    position: absolute;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    border: 1px dashed rgba(236, 201, 116, 0.15);
+    top: -158px; left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.sobre-destinatario {
+    font-family: var(--font-serif);
+    font-size: 1.48rem;
+    font-style: italic;
+    color: var(--ivory);
+    line-height: 1.25;
+}
+
+.sobre-sub {
+    margin-top: 6px;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--gold);
+    opacity: 0.86;
+}
+
+.sello-lacre {
+    position: absolute;
+    top: 94px; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    border: none;
+    background: radial-gradient(circle at 35% 30%, #f5dc93, #b98a32 72%, #7d5717 100%);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), 0 0 24px rgba(236, 201, 116, 0.42);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.25s ease;
+}
+
+.sello-lacre:active { transform: translate(-50%, -50%) scale(0.92); }
+.sello-anillo { position: absolute; inset: -6px; width: 76px; height: 76px; transform: rotate(-90deg); }
+.anillo-base { fill: none; stroke: rgba(236, 201, 116, 0.22); stroke-width: 2; }
+.anillo-progreso { fill: none; stroke: #fff3cc; stroke-width: 2.5; stroke-dasharray: 226.2; stroke-dashoffset: 226.2; transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+.sello-simbolo { font-size: 1.45rem; color: #1a1205; }
+
+.pista-tactil {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.96rem;
+    color: var(--text-soft);
+    animation: pulsoSuave 2.4s infinite ease-in-out;
+}
+
+@keyframes pulsoSuave { 0%, 100% { opacity: 0.48; } 50% { opacity: 0.95; } }
+
+.nota-ventana {
+    background: rgba(18, 16, 30, 0.78);
+    border: 1px solid var(--panel-border);
+    border-radius: 18px;
+    padding: 26px 22px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    animation: fadeUp 0.9s ease forwards;
+}
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+.titulo-poetico { font-family: var(--font-serif); font-size: clamp(1.75rem, 6vw, 2.2rem); font-weight: 500; color: var(--ivory); margin-bottom: 14px; }
+.parrafo-prologo { font-family: var(--font-serif); font-size: 1.13rem; line-height: 1.6; color: var(--text-soft); margin-bottom: 12px; }
+.parrafo-prologo em { color: var(--gold-bright); font-style: italic; }
+.aviso-audifonos { font-size: 0.75rem; color: var(--gold); margin: 14px 0 18px; opacity: 0.88; }
+
+/* ============================================================
+   ZONAS DE CANVAS INTERACTIVOS
+   ============================================================ */
+.zona-canvas {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 195px;
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(236, 201, 116, 0.22);
+    background: rgba(8, 12, 24, 0.45);
+}
+
+.zona-canvas canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+
+/* ============================================================
+   CAPÍTULO I: MINIJUEGO DE 3 ÓRBITAS
+   ============================================================ */
+.zona-orbita, .zona-orion {
+    border-color: rgba(124, 200, 255, 0.18);
+    background: radial-gradient(circle at 50% 50%, rgba(15, 29, 62, 0.55), rgba(4, 8, 20, 0.86));
+}
+
+.hud-orbita-top {
+    position: absolute; top: 10px; left: 12px; right: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    pointer-events: none;
+}
+
+.badge-mision {
+    font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.08em;
+    padding: 4px 10px; border-radius: 999px;
+    background: rgba(4, 8, 20, 0.78); border: 1px solid rgba(236, 201, 116, 0.35);
+    color: var(--gold-bright); white-space: nowrap;
+}
+
+.barra-lock-wrap {
+    flex: 1; max-width: 145px; height: 7px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1); overflow: hidden;
+    border: 1px solid rgba(236, 201, 116, 0.25);
+}
+
+.barra-lock-fill {
+    height: 100%; width: 0%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--blue-star), var(--gold-bright));
+    box-shadow: 0 0 10px rgba(255, 229, 153, 0.65);
+    transition: width 0.08s linear;
+}
+
+.badge-telemetria-canvas {
+    position: absolute; bottom: 10px; left: 12px; right: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+    pointer-events: none; font-family: var(--font-mono); font-size: 0.65rem;
+}
+
+.estado-orbita { padding: 4px 10px; border-radius: 999px; background: rgba(4, 8, 20, 0.76); border: 1px solid rgba(148, 163, 184, 0.3); color: var(--text-soft); }
+.estado-orbita.estable { border-color: var(--gold); color: var(--gold-bright); box-shadow: 0 0 14px rgba(236, 201, 116, 0.35); }
+.estado-orbita.alerta { border-color: rgba(251, 146, 60, 0.55); color: #fdba74; }
+.lectura-velocidad { color: var(--blue-star); background: rgba(4, 8, 20, 0.7); padding: 4px 8px; border-radius: 6px; }
+
+.panel-control-orbita { flex-shrink: 0; padding: 3px 4px 0; }
+.slider-labels { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.63rem; color: var(--muted); margin-bottom: 5px; }
+.slider-labels .label-centro { color: var(--gold); }
+
+input[type="range"]#slider-velocidad {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 7px; border-radius: 999px;
+    background: linear-gradient(90deg, rgba(124, 200, 255, 0.45), rgba(183, 140, 255, 0.55), rgba(236, 201, 116, 0.75));
+    outline: none;
+}
+
+input[type="range"]#slider-velocidad::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 26px; height: 26px; border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 15%, var(--gold) 70%);
+    border: 2px solid #081024; box-shadow: 0 0 14px rgba(236, 201, 116, 0.85); cursor: pointer;
+}
+
+.panel-senales { flex-shrink: 0; background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 14px; padding: 10px 14px 12px; backdrop-filter: blur(10px); }
+.tabs-senales { display: flex; gap: 8px; margin-bottom: 8px; }
+.tab-senal { flex: 1; padding: 6px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.03); color: var(--muted); font-size: 0.72rem; cursor: pointer; transition: all 0.25s ease; }
+.tab-senal.bloqueada { opacity: 0.48; cursor: not-allowed; }
+.tab-senal.desbloqueada { opacity: 1; border-color: rgba(236, 201, 116, 0.38); color: var(--ivory); }
+.tab-senal.activo { background: rgba(236, 201, 116, 0.2); border-color: var(--gold); color: var(--gold-bright); }
+.texto-senal { font-family: var(--font-serif); font-size: 1.03rem; line-height: 1.45; color: var(--ivory); min-height: 58px; }
+
+/* ============================================================
+   CAPÍTULO II: ORIÓN
+   ============================================================ */
+.contador-orion { position: absolute; top: 10px; right: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(4, 8, 20, 0.72); border: 1px solid rgba(124, 200, 255, 0.28); font-family: var(--font-mono); font-size: 0.65rem; color: var(--blue-core); pointer-events: none; }
+.tarjeta-estrella { flex-shrink: 0; background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 14px; padding: 12px 15px; backdrop-filter: blur(10px); min-height: 88px; }
+.estrella-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 5px; }
+.estrella-nombre { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 600; color: var(--gold-bright); }
+.estrella-espectro { font-family: var(--font-mono); font-size: 0.62rem; color: var(--blue-star); }
+.estrella-nota { font-family: var(--font-serif); font-size: 1.02rem; line-height: 1.45; color: var(--text-soft); }
+
+/* ============================================================
+   CAPÍTULO III: TARJETAS DE RECUERDOS (FLIP 3D + DEDICATORIA MUSICAL)
+   ============================================================ */
+.lista-recuerdos {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 12px;
+    overflow-y: auto;
+    padding: 4px 4px 8px 2px;
+    touch-action: pan-y;
+}
+
+.recuerdo-card {
+    perspective: 1100px;
+    width: 100%;
+    height: 196px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.recuerdo-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.recuerdo-card.volteada .recuerdo-inner {
+    transform: rotateY(180deg);
+}
+
+.recuerdo-cara {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 16px;
+    padding: 15px 17px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid rgba(255, 232, 180, 0.24);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+}
+
+.recuerdo-frente {
+    background: linear-gradient(145deg, rgba(255, 245, 226, 0.10), rgba(20, 14, 28, 0.65));
+    backdrop-filter: blur(12px);
+}
+
+.recuerdo-frente::before {
     content: "";
     position: absolute;
-
-    bottom: -2px;
-    left: -2px;
-
-    width: 12px;
-    height: 18px;
-
-    background: linear-gradient(
-        to top,
-        #075d20,
-        #0fe83b
-    );
-
-    border-radius: 50%;
-    
-    opacity: 0.9;
-
-    box-shadow:
-        0 0 8px rgba(0, 255, 60, 0.5);
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--acento-recuerdo, var(--gold));
 }
 
+.recuerdo-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.recuerdo-sello { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.11em; text-transform: uppercase; color: var(--acento-recuerdo, var(--gold-bright)); }
+.recuerdo-icono { font-size: 1.3rem; }
+.recuerdo-titulo { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 600; color: var(--ivory); line-height: 1.18; }
+.recuerdo-sub { font-size: 0.8rem; color: var(--text-soft); opacity: 0.86; margin-top: 3px; }
+.recuerdo-pie-frente { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: var(--gold); border-top: 1px dashed rgba(255, 232, 180, 0.22); padding-top: 8px; }
 
-/* El tallo central un poquito más elegante */
-.central .tallo-glow {
-    height: 230px;
-    transform: rotate(0deg);
+.recuerdo-reverso {
+    transform: rotateY(180deg);
+    background: linear-gradient(155deg, rgba(32, 20, 30, 0.92), rgba(16, 11, 20, 0.96));
+    border-color: var(--acento-recuerdo, var(--gold));
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 22px rgba(255, 210, 140, 0.12);
+    gap: 6px;
 }
 
-/* Los laterales ligeramente inclinados */
-.izquierda .tallo-glow {
-    transform: rotate(-2.5deg);
+.recuerdo-reverso-cuerpo {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding-right: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
 
-.derecha .tallo-glow {
-    transform: rotate(2.5deg);
-}
-.central .tallo-glow { height: 230px; }
-
-.hoja-glow { position: absolute; bottom: 50px; width: 35px; height: 15px; background: #0f0; border-radius: 0 50% 0 50%; box-shadow: 0 0 10px #0f0; }
-.h-izq { left: -30px; transform: rotate(-30deg); }
-.h-der { right: -30px; transform: rotate(30deg) scaleX(-1); }
-
-.cabeza-flor { position: absolute; top: -15px; left: 40%; transform: translateX(-50%); width: 20px; height: 0; z-index: 10; }
-
-.petalo-glow { 
-    position: absolute;
-
-    /* Tamaño del pétalo */
-    width: 28px;
-    height: 62px;
-
-    /* Lo colocamos exactamente desde el centro */
-    left: -14px;
-    bottom: 0;
-
-    background: #ffea00;
-
-    /* Forma más redonda y bonita */
-    border-radius: 50% 50% 45% 45%;
-
-    /* Todos giran alrededor de su base */
-    transform-origin: 50% 100%;
-
-    box-shadow:
-        0 0 8px #ffea00,
-        0 0 18px #ffb300;
-
-    opacity: 0;
-}
-.centro-flor { 
-    position: absolute;
-    top: -18px;
-    left: -18px;
-    width: 36px;
-    height: 36px;
-
-    background: #3e2723;
-    border-radius: 50%;
-
-    box-shadow:
-        0 0 8px #000 inset,
-        0 0 12px #ffea00;
-
-    z-index: 15; 
-}
-@keyframes mecer-glow { 0% { transform: translateX(-50%) rotate(-3deg); } 100% { transform: translateX(-50%) rotate(3deg); } }
-.flor-glow.mostrar .tallo-glow {
-    animation: movimientoTallo 4s infinite ease-in-out alternate;
+.recuerdo-historia {
+    font-family: var(--font-serif);
+    font-size: 1.01rem;
+    line-height: 1.38;
+    color: var(--ivory);
 }
 
-@keyframes movimientoTallo {
-    0% {
-        filter: brightness(0.9);
-    }
+.recuerdo-dedicatoria {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.93rem;
+    line-height: 1.34;
+    color: var(--acento-recuerdo, var(--gold-bright));
+    padding-left: 8px;
+    border-left: 2px solid var(--acento-recuerdo, var(--gold));
+}
 
-    50% {
-        filter: brightness(1.15);
-    }
+.recuerdo-cancion-bar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 232, 180, 0.16);
+    font-size: 0.7rem;
+    color: var(--gold-bright);
+}
 
-    100% {
-        filter: brightness(1);
-    }
+.recuerdo-cancion-nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ============================================================
+   CAPÍTULO IV: POESÍA
+   ============================================================ */
+.lector-poema {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    background: linear-gradient(165deg, rgba(22, 20, 42, 0.84), rgba(10, 10, 22, 0.92));
+    border: 1px solid rgba(236, 201, 116, 0.28);
+    border-radius: 18px;
+    padding: 20px 18px 18px 22px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.42);
+    overflow-y: auto;
+    touch-action: pan-y;
+    transition: opacity 0.3s ease, transform 0.3s ease, border-color 0.4s ease;
+}
+
+.lector-poema.tema-morado-rojo {
+    border-color: rgba(194, 152, 255, 0.45);
+    background: linear-gradient(155deg, rgba(42, 18, 62, 0.84), rgba(56, 16, 32, 0.48) 55%, rgba(12, 10, 22, 0.94));
+}
+
+.lector-poema.cambiando { opacity: 0; transform: translateY(8px); }
+.poema-encabezado { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.14em; color: var(--gold); margin-bottom: 8px; }
+.poema-tag { color: var(--rose-warm); }
+.poema-titulo { font-family: var(--font-serif); font-size: clamp(1.42rem, 5vw, 1.76rem); font-weight: 600; font-style: italic; color: var(--gold-bright); margin-bottom: 12px; }
+.poema-cuerpo { font-family: var(--font-serif); font-size: clamp(1.04rem, 3.85vw, 1.18rem); line-height: 1.56; color: var(--ivory); white-space: pre-line; }
+.poema-nota-pie { margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(236, 201, 116, 0.16); font-size: 0.73rem; color: var(--text-soft); opacity: 0.8; line-height: 1.42; }
+.controles-poema { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 6px; }
+.btn-icono { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(236, 201, 116, 0.36); background: rgba(18, 16, 30, 0.72); color: var(--gold-bright); font-size: 1.1rem; cursor: pointer; }
+.btn-icono:active { transform: scale(0.92); }
+.indicadores-poema { display: flex; gap: 8px; }
+.dot-poema { width: 8px; height: 8px; border-radius: 50%; background: rgba(236, 201, 116, 0.26); transition: all 0.3s ease; }
+.dot-poema.activo { width: 22px; border-radius: 999px; background: var(--gold); }
+
+/* ============================================================
+   CAPÍTULO V: FRASCO DE LUCIÉRNAGAS
+   ============================================================ */
+.zona-frasco { background: radial-gradient(circle at 50% 62%, rgba(246, 202, 104, 0.14), rgba(10, 24, 20, 0.74)); border-color: rgba(246, 202, 104, 0.26); cursor: pointer; }
+.contador-frasco { position: absolute; top: 10px; right: 12px; padding: 4px 11px; border-radius: 999px; background: rgba(10, 22, 18, 0.76); border: 1px solid rgba(246, 202, 104, 0.35); font-size: 0.7rem; color: var(--gold-bright); pointer-events: none; }
+.papelito-card { flex-shrink: 0; background: linear-gradient(155deg, rgba(255, 244, 218, 0.12), rgba(20, 32, 26, 0.82)); border: 1px solid rgba(246, 202, 104, 0.32); border-radius: 14px; padding: 13px 16px; text-align: center; min-height: 92px; display: flex; flex-direction: column; justify-content: center; gap: 4px; transition: transform 0.35s ease, opacity 0.35s ease; }
+.papelito-card.abriendo { opacity: 0.2; transform: translateY(6px) scale(0.98); }
+.papelito-num { font-family: var(--font-serif); font-style: italic; font-size: 0.88rem; color: var(--gold-bright); }
+.papelito-texto { font-family: var(--font-serif); font-size: 1.09rem; line-height: 1.46; color: var(--ivory); }
+
+/* ============================================================
+   CAPÍTULO VI: VINILO INTERACTIVO DE PIEL CANELA (ETIQUETA LIMPIA)
+   ============================================================ */
+.tocadiscos-wrap { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-height: 195px; }
+.tocadiscos-plato { position: relative; width: min(234px, 58vw, 30vh); height: min(234px, 58vw, 30vh); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+
+.vinilo-disco {
+    position: relative; width: 100%; height: 100%; border-radius: 50%;
+    background: radial-gradient(circle at center, #111 0%, #1a1719 26%, #0c0a0b 27%, #181416 42%, #0c0a0b 43%, #1a1618 65%, #0a090a 66%, #181517 88%, #070607 100%);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7), 0 0 36px rgba(232, 152, 92, 0.20), inset 0 0 0 2px rgba(255, 224, 166, 0.14);
+    display: flex; align-items: center; justify-content: center;
+    animation: girarVinilo 9s linear infinite;
+    animation-play-state: paused;
+}
+
+.vinilo-disco.girando { animation-play-state: running; }
+@keyframes girarVinilo { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.vinilo-surcos { position: absolute; inset: 10px; border-radius: 50%; background: repeating-radial-gradient(circle at center, rgba(255, 232, 200, 0.04) 0px, rgba(255, 232, 200, 0.04) 1px, transparent 1px, transparent 4px); }
+.vinilo-brillo { position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(125deg, transparent 34%, rgba(255, 230, 188, 0.14) 48%, transparent 62%); pointer-events: none; }
+
+/* Etiqueta dividida arriba y abajo del centro para que nunca choque con el punto dorado */
+.vinilo-etiqueta {
+    position: relative; z-index: 2; width: 42%; height: 42%; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #b83e58, #6b1d30 75%, #46101e 100%);
+    border: 2px solid rgba(242, 205, 126, 0.7);
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    text-align: center; padding: 11% 6% 12%;
+    box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.4);
+}
+
+.etiqueta-arriba { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.etiqueta-lado { font-family: var(--font-mono); font-size: 0.43rem; letter-spacing: 0.12em; color: rgba(255, 232, 180, 0.8); }
+.etiqueta-titulo-disco { font-family: var(--font-serif); font-style: italic; font-size: 0.76rem; font-weight: 600; color: #fff3d2; line-height: 1; }
+.etiqueta-abajo { display: flex; align-items: center; justify-content: center; }
+.etiqueta-sub-disco { font-size: 0.54rem; color: var(--gold-bright); }
+
+.vinilo-centro {
+    position: absolute; z-index: 3; width: 9px; height: 9px; border-radius: 50%;
+    background: #f0d38c; box-shadow: 0 0 0 2px #261217;
+}
+
+.brazo-aguja {
+    position: absolute; top: -8px; right: -18px; width: 26px; height: 120px;
+    transform-origin: 13px 13px; transform: rotate(-16deg);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none; z-index: 6;
+}
+.brazo-aguja.puesto { transform: rotate(22deg); }
+.brazo-base { width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f5dc99, #9a742b); border: 2px solid #2b161a; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); }
+.brazo-vara { position: absolute; top: 18px; left: 10px; width: 4px; height: 82px; border-radius: 4px; background: linear-gradient(to right, #c7a055, #fff1c6, #96722d); }
+.brazo-cabezal { position: absolute; bottom: 8px; left: 5px; width: 14px; height: 20px; border-radius: 3px; background: #2c171b; border: 1px solid #ecc974; transform: rotate(12deg); }
+
+.panel-vinilo { flex-shrink: 0; background: linear-gradient(160deg, rgba(46, 20, 26, 0.82), rgba(24, 11, 16, 0.90)); border: 1px solid rgba(236, 201, 116, 0.28); border-radius: 16px; padding: 12px 16px 14px; backdrop-filter: blur(12px); text-align: center; }
+.tabs-vinilo { display: flex; gap: 8px; margin-bottom: 10px; }
+.tab-vinilo { flex: 1; padding: 6px 6px; border-radius: 8px; border: 1px solid rgba(236, 201, 116, 0.22); background: rgba(255, 240, 220, 0.04); color: var(--text-soft); font-family: var(--font-serif); font-style: italic; font-size: 0.92rem; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 1px; transition: all 0.25s ease; }
+.tab-vinilo span { font-family: var(--font-mono); font-style: normal; font-size: 0.58rem; opacity: 0.78; }
+.tab-vinilo.activo { background: rgba(236, 201, 116, 0.22); border-color: var(--gold-bright); color: var(--gold-bright); }
+.verso-cancion { font-family: var(--font-serif); font-style: italic; font-size: 1.18rem; line-height: 1.38; color: var(--gold-bright); margin-bottom: 8px; }
+.nota-vinilo { font-family: var(--font-serif); font-size: 1.02rem; line-height: 1.44; color: var(--ivory); min-height: 46px; }
+
+/* ============================================================
+   CAPÍTULO VII: RAMO DE FLORES AMARILLAS
+   ============================================================ */
+.zona-peonia { background: radial-gradient(circle at 50% 48%, rgba(255, 214, 130, 0.16), transparent 58%), linear-gradient(180deg, rgba(58, 30, 48, 0.55) 0%, rgba(36, 24, 24, 0.72) 100%); border-color: rgba(246, 208, 128, 0.34); cursor: pointer; }
+.etiqueta-flor-activa { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); padding: 4px 12px; border-radius: 999px; background: rgba(32, 20, 26, 0.76); border: 1px solid rgba(246, 208, 128, 0.4); font-size: 0.7rem; color: var(--gold-bright); white-space: nowrap; pointer-events: none; }
+.caja-verso-peonia { flex-shrink: 0; background: rgba(32, 20, 28, 0.74); border: 1px solid rgba(246, 208, 128, 0.28); border-radius: 14px; padding: 13px 16px; text-align: center; min-height: 76px; display: flex; align-items: center; justify-content: center; }
+.texto-peonia { font-family: var(--font-serif); font-size: 1.09rem; font-style: italic; line-height: 1.48; color: var(--ivory); transition: opacity 0.35s ease; }
+
+/* ============================================================
+   CAPÍTULO VIII: CARTA FINAL
+   ============================================================ */
+.canvas-final-bg { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.layout-final { position: relative; z-index: 2; justify-content: center; }
+.carta-final-card { width: 100%; max-height: 100%; display: flex; flex-direction: column; background: linear-gradient(170deg, rgba(32, 20, 34, 0.86), rgba(18, 12, 22, 0.94)); border: 1px solid rgba(236, 201, 116, 0.35); border-radius: 20px; padding: 20px 18px 18px 20px; backdrop-filter: blur(16px); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6); text-align: center; }
+.titulo-final { font-family: var(--font-serif); font-size: clamp(1.5rem, 5.4vw, 1.95rem); font-weight: 600; color: var(--gold-bright); margin-bottom: 12px; }
+.carta-scroll { flex: 1 1 auto; overflow-y: auto; touch-action: pan-y; text-align: left; padding: 4px 8px 8px 2px; margin-bottom: 12px; }
+.carta-scroll p { font-family: var(--font-serif); font-size: 1.09rem; line-height: 1.62; color: var(--ivory); margin-bottom: 11px; }
+.carta-scroll p:last-child { margin-bottom: 0; }
+.carta-scroll .firma-carta { text-align: right; font-style: italic; color: var(--gold-bright); margin-top: 8px; }
+.cita-cancion { font-family: var(--font-serif); font-style: italic; font-size: 0.96rem; color: #f5d8de; padding: 10px 12px; border-top: 1px solid rgba(236, 201, 116, 0.18); border-bottom: 1px solid rgba(236, 201, 116, 0.18); margin-bottom: 14px; line-height: 1.45; }
+.acciones-finales, .respuesta-confirmada { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.confirmacion-titulo { font-family: var(--font-serif); font-size: 1.35rem; font-style: italic; color: var(--gold-bright); }
+.confirmacion-sub { font-size: 0.85rem; color: var(--text-soft); line-height: 1.45; margin-bottom: 4px; }
+
+@media (max-height: 700px) {
+    .layout-capitulo { gap: 7px; padding-top: calc(max(10px, env(safe-area-inset-top)) + 38px); padding-bottom: 12px; }
+    .titulo-cap { font-size: 1.4rem; }
+    .subtitulo-cap { font-size: 0.76rem; }
+    .recuerdo-card { height: 176px; }
+    .recuerdo-historia { font-size: 0.94rem; line-height: 1.34; }
+    .recuerdo-dedicatoria { font-size: 0.86rem; }
+    .texto-senal { font-size: 0.95rem; min-height: 50px; }
+    .poema-cuerpo { font-size: 0.98rem; line-height: 1.48; }
+    .papelito-card { min-height: 78px; padding: 10px 12px; }
 }
