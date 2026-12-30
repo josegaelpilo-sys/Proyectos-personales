@@ -154,7 +154,7 @@ const CONFIG = {
             dedicatoria: "Elegí «I'll Call You Mine» para este momento porque resume exacto la emoción y las mariposas de volver a hablar así contigo.",
             mundo: "recuerdo-madrugada",
             acento: "#d49bff",
-            audio: "i'll_call_you_mine.mp3",
+            audio: "ill_call_you_mine.mp3",
             inicioSegundos: 0,
             cancionTitulo: "I'll Call You Mine — girl in red"
         }
